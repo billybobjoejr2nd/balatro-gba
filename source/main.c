@@ -113,6 +113,15 @@ int main()
         VBlankIntrWait();
         mmFrame();
         key_poll();
+
+        // Return to flashcart main menu when L + R + Start are held
+        if (key_is_down(KEY_L) && key_is_down(KEY_R) && key_is_down(KEY_START))
+        {
+            REG_IME = 0;
+            RegisterRamReset(0xFF);
+            SoftReset();
+        }
+
         update();
         draw();
     }
