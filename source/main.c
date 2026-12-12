@@ -16,11 +16,19 @@
 #include <string.h>
 #include <tonc.h>
 
+extern void isr_master(void);
+
+ARM_CODE void superfw_irq_hook(void)
+{
+    isr_master();
+}
+
 void init()
 {
     rng_init();
 
     irq_init(NULL);
+    REG_ISR_MAIN = (fnptr)superfw_irq_hook;
     irq_add(II_VBLANK, mmVBlank);
     irq_add(II_HBLANK, affine_background_hblank);
 
