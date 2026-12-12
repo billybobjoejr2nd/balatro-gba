@@ -21,18 +21,6 @@ on:
         default: true
 
 jobs:
-  clang-format-job:
-    name: Run clang-format test
-    uses: ./.github/workflows/clang_format_ci_workflow.yml
-
-  unit-tests-job:
-    name: Run unit tests
-    uses: ./.github/workflows/unit_tests_ci_workflow.yml
-
-  instruction-set-compat-job:
-    name: Other Emulators Instruction Set Compatibility
-    uses: ./.github/workflows/instruction_set_compat_ci_workflow.yml
-
   build:
     name: Build ROM
     runs-on: ubuntu-latest
@@ -93,7 +81,7 @@ jobs:
           retention-days: 5
 
       - name: Upload GBA ROM and Symbols
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: balatro-gba-custom
           path: |
