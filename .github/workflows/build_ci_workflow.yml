@@ -82,7 +82,7 @@ jobs:
           docker compose -f docker-compose.yml run --rm \
           -e PATH=/opt/devkitpro/devkitARM/bin:/opt/devkitpro/tools/bin:$PATH \
           gbalatro \
-          sh -c "make -j\$(nproc) && ./scripts/get_memory_map.sh build/balatro-gba.elf"
+          sh -c "make -j\$(nproc) && ./scripts/get_memory_map.sh build/balatro-gba.elf && arm-none-eabi-nm -n build/balatro-gba.elf > build/balatro-gba.sym"
 
       - name: 'Upload Artifact'
         if: ${{ inputs.upload-build-artifact }}
@@ -91,9 +91,11 @@ jobs:
           name: build-out
           path: build
           retention-days: 5
-      - name: Upload GBA ROM
+
+      - name: Upload GBA ROM and Symbols
         uses: actions/upload-artifact@v4
         with:
           name: balatro-gba-custom
-          path: "**/*.gba"
-
+          path: |
+            build/*.gba
+            build/*.sym
