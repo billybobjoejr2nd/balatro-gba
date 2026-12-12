@@ -241,12 +241,21 @@ $(function(){initNavTree('main_8c_source.html','',''); });
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        VBlankIntrWait();</div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        mmFrame();</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        key_poll();</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        update();</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        draw();</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    }</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>}</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="comment">// Return to flashcart main menu when L + R + Start are held</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <span class="keywordflow">if</span> (key_is_down(KEY_L) &amp;&amp; key_is_down(KEY_R) &amp;&amp; key_is_down(KEY_START))</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>            REG_IME = 0;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            RegisterRamReset(0xFF);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>            SoftReset();</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        }</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        update();</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        draw();</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>}</div>
 <div class="ttc" id="aaffine__background_8h_html"><div class="ttname"><a href="affine__background_8h.html">affine_background.h</a></div><div class="ttdoc">Utilities for affine background on GBA.</div></div>
 <div class="ttc" id="aaffine__background_8h_html_a32fe827b730b073b17abff9dfb5adb65"><div class="ttname"><a href="affine__background_8h.html#a32fe827b730b073b17abff9dfb5adb65">affine_background_init</a></div><div class="ttdeci">void affine_background_init()</div><div class="ttdoc">Initialize resources for affine background rendering.</div><div class="ttdef"><b>Definition</b> <a href="affine__background_8c_source.html#l00019">affine_background.c:19</a></div></div>
 <div class="ttc" id="aaffine__background_8h_html_a55fdb6345d3e66a7c7af446e3dd5f070"><div class="ttname"><a href="affine__background_8h.html#a55fdb6345d3e66a7c7af446e3dd5f070">affine_background_update</a></div><div class="ttdeci">IWRAM_CODE void affine_background_update()</div><div class="ttdoc">Per-frame update of the affine background.</div><div class="ttdef"><b>Definition</b> <a href="affine__background_8c_source.html#l00039">affine_background.c:39</a></div></div>
