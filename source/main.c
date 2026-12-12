@@ -26,13 +26,18 @@ IWRAM_CODE void superfw_irq_hook(void)
     }
 }
 
+__attribute__((target("arm"))) void register_superfw_irq(void)
+{
+    default_isr = *(volatile fnptr *)0x03007FFC;
+    *(volatile fnptr *)0x03007FFC = superfw_irq_hook;
+}
+
 void init()
 {
     rng_init();
 
     irq_init(NULL);
-    default_isr = REG_ISR_MAIN;
-    REG_ISR_MAIN = superfw_irq_hook;
+    register_superfw_irq();
     irq_add(II_VBLANK, mmVBlank);
     irq_add(II_HBLANK, affine_background_hblank);
 
