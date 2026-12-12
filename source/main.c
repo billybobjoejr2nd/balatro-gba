@@ -16,11 +16,14 @@
 #include <string.h>
 #include <tonc.h>
 
-extern void isr_master(void);
+static fnptr default_isr = NULL;
 
-ARM_CODE void superfw_irq_hook(void)
+IWRAM_CODE void superfw_irq_hook(void)
 {
-    isr_master();
+    if (default_isr)
+    {
+        default_isr();
+    }
 }
 
 void init()
@@ -28,7 +31,8 @@ void init()
     rng_init();
 
     irq_init(NULL);
-    REG_ISR_MAIN = (fnptr)superfw_irq_hook;
+    default_isr = REG_ISR_MAIN;
+    REG_ISR_MAIN = superfw_irq_hook;
     irq_add(II_VBLANK, mmVBlank);
     irq_add(II_HBLANK, affine_background_hblank);
 
