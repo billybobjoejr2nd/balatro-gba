@@ -652,11 +652,11 @@ static void round_hand_row_on_key_transit(SelectionGrid* selection_grid, Selecti
         hand_deselect_all_cards();
         compute_hand_value_info();
     }
-    else if (key_hit(KEY_PLAY_HAND))
+    else if (key_hit(KEY_PLAY_HAND) && !key_is_down(KEY_START))
     {
         round_execute_play_hand();
     }
-    else if (key_hit(KEY_DISCARD_HAND))
+    else if (key_hit(KEY_DISCARD_HAND) && !key_is_down(KEY_START))
     {
         round_execute_discard();
     }
