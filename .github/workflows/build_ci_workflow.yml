@@ -95,5 +95,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: balatro-gba-custom
-          path: "*.gba"
+          path: "**/*.gba"
 
