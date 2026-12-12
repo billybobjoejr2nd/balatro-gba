@@ -111,7 +111,7 @@ void jokers_sel_row_on_key_transit(SelectionGrid* selection_grid, Selection* sel
         }
     }
 
-    if (key_hit(KEY_SELL))
+    if (key_hit(KEY_SELL) && !key_is_down(KEY_START))
     {
         int sold_joker_idx = selection->x;
 
